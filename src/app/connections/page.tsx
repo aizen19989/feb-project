@@ -16,11 +16,11 @@ import { ArrowUpRight } from 'lucide-react';
 export default function ConnectionsPage() {
   return (
     <div className="container mx-auto">
-      <div className="text-center mb-12">
+      <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">
           Sector Connections
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
           Build your network by connecting with key players in the agricultural supply chain.
         </p>
       </div>
@@ -28,9 +28,9 @@ export default function ConnectionsPage() {
         {connections.map((connection) => {
           const image = PlaceHolderImages.find((img) => img.id === connection.imageId);
           return (
-            <Card key={connection.id} className="flex flex-col overflow-hidden group hover:shadow-xl transition-all duration-300">
+            <Card key={connection.id} className="flex flex-col overflow-hidden group hover:shadow-2xl transition-all duration-300 rounded-xl transform hover:-translate-y-2">
               {image && (
-                <div className="relative h-48 w-full">
+                <div className="relative h-56 w-full">
                   <Image
                     src={image.imageUrl}
                     alt={image.description}
@@ -40,15 +40,15 @@ export default function ConnectionsPage() {
                   />
                 </div>
               )}
-              <CardHeader>
-                 <Badge variant="secondary" className="w-fit mb-2 bg-accent text-accent-foreground">{connection.type}</Badge>
+              <CardHeader className="p-6">
+                 <Badge variant="secondary" className="w-fit mb-2 text-sm">{connection.type}</Badge>
                 <CardTitle className="font-headline text-2xl">{connection.name}</CardTitle>
               </CardHeader>
-              <CardContent className="flex-grow">
+              <CardContent className="flex-grow p-6 pt-0">
                 <p className="text-muted-foreground">{connection.description}</p>
               </CardContent>
-              <CardFooter>
-                 <Button asChild variant="secondary" className="w-full">
+              <CardFooter className="p-6 pt-0">
+                 <Button asChild variant="outline" className="w-full">
                   <a href="#" target="_blank" rel="noopener noreferrer">
                     Contact <ArrowUpRight className="w-4 h-4 ml-2" />
                   </a>

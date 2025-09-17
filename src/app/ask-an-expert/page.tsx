@@ -50,8 +50,8 @@ export default function AskAnExpertPage() {
   }
 
   return (
-    <div className="container mx-auto max-w-3xl">
-       <div className="text-center mb-12">
+    <div className="container mx-auto max-w-4xl">
+       <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">
           Ask an Expert
         </h1>
@@ -60,14 +60,14 @@ export default function AskAnExpertPage() {
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-headline text-2xl">Submit Your Question</CardTitle>
-          <CardDescription>
+      <Card className="shadow-lg rounded-xl">
+        <CardHeader className="p-8">
+          <CardTitle className="font-headline text-3xl">Submit Your Question</CardTitle>
+          <CardDescription className="pt-2 text-base">
             Enter your question below. Our system will first check for existing answers. If none are found, your question will be routed to an agricultural expert.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-8 pt-0">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
@@ -75,11 +75,11 @@ export default function AskAnExpertPage() {
                 name="question"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Question</FormLabel>
+                    <FormLabel className="text-lg">Your Question</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="e.g., What is the best way to manage aphids on tomato plants organically?"
-                        className="min-h-[120px]"
+                        className="min-h-[150px] text-base"
                         {...field}
                       />
                     </FormControl>
@@ -87,15 +87,15 @@ export default function AskAnExpertPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isLoading}>
+              <Button type="submit" disabled={isLoading} size="lg">
                 {isLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     Getting Answer...
                   </>
                 ) : (
                   <>
-                    <Sparkles className="mr-2 h-4 w-4" />
+                    <Sparkles className="mr-2 h-5 w-5" />
                     Ask AI
                   </>
                 )}
@@ -106,22 +106,22 @@ export default function AskAnExpertPage() {
       </Card>
       
       {(isLoading || response) && (
-        <Card className="mt-8">
-            <CardHeader>
-                <CardTitle className="font-headline flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-primary"/>
+        <Card className="mt-12 shadow-lg rounded-xl">
+            <CardHeader className="p-8">
+                <CardTitle className="font-headline flex items-center gap-3 text-3xl">
+                    <Sparkles className="w-7 h-7 text-primary"/>
                     AI Generated Response
                 </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-8 pt-0">
                 {isLoading ? (
-                    <div className="space-y-2">
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-3/4" />
+                    <div className="space-y-4">
+                        <Skeleton className="h-5 w-full" />
+                        <Skeleton className="h-5 w-full" />
+                        <Skeleton className="h-5 w-3/4" />
                     </div>
                 ): (
-                    <div className="prose prose-sm max-w-none text-foreground dark:prose-invert">
+                    <div className="prose prose-lg max-w-none text-foreground dark:prose-invert">
                         {response}
                     </div>
                 )}

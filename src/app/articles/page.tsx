@@ -15,11 +15,11 @@ import { ArrowRight } from 'lucide-react';
 export default function ArticlesPage() {
   return (
     <div className="container mx-auto">
-      <div className="text-center mb-12">
+      <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">
           Educational Content
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
           Explore our collection of articles, guides, and best practices to
           enhance your farming knowledge.
         </p>
@@ -28,9 +28,9 @@ export default function ArticlesPage() {
         {articles.map((article) => {
           const image = PlaceHolderImages.find((img) => img.id === article.imageId);
           return (
-            <Card key={article.id} className="flex flex-col overflow-hidden group hover:shadow-xl transition-all duration-300">
+            <Card key={article.id} className="flex flex-col overflow-hidden group hover:shadow-2xl transition-all duration-300 rounded-xl transform hover:-translate-y-2">
               {image && (
-                <div className="relative h-48 w-full">
+                <div className="relative h-56 w-full">
                   <Image
                     src={image.imageUrl}
                     alt={image.description}
@@ -40,16 +40,16 @@ export default function ArticlesPage() {
                   />
                 </div>
               )}
-              <CardHeader>
+              <CardHeader className="p-6">
                 <CardTitle className="font-headline text-2xl">{article.title}</CardTitle>
-                <CardDescription className="text-sm">
+                <CardDescription className="text-sm pt-2">
                   By {article.author} on {new Date(article.date).toLocaleDateString()}
                 </CardDescription>
               </CardHeader>
-              <CardContent className="flex-grow">
+              <CardContent className="flex-grow p-6 pt-0">
                 <p className="text-muted-foreground">{article.description}</p>
               </CardContent>
-              <CardFooter>
+              <CardFooter className="p-6 pt-0">
                  <Link href="#" className="flex items-center font-semibold text-primary group-hover:underline">
                   Read More <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>

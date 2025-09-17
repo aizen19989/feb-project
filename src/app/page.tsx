@@ -54,7 +54,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center">
-      <section className="w-full relative h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-lg">
+      <section className="w-full relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -65,26 +65,26 @@ export default function Home() {
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8 md:p-12">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8 md:p-16">
           <h1 className="text-4xl md:text-6xl font-headline font-bold text-white shadow-2xl mb-4">
             Welcome to AgriConnect
           </h1>
-          <p className="text-lg md:text-xl text-primary-foreground max-w-2xl">
+          <p className="text-lg md:text-xl text-gray-200 max-w-3xl">
             Sowing the seeds of knowledge and community to cultivate a
             brighter future for farming.
           </p>
-          <div className="mt-6">
-            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+          <div className="mt-8">
+            <Button asChild size="lg">
               <Link href="/articles">Explore Content</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      <section className="w-full max-w-7xl mt-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-headline font-semibold">Our Mission</h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
+      <section className="w-full max-w-7xl my-24">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-headline font-semibold">Our Mission</h2>
+          <p className="mt-6 text-lg text-muted-foreground max-w-3xl mx-auto">
             To empower farmers and inspire a new generation by providing access to
             vital resources, expert knowledge, and a supportive community.
           </p>
@@ -92,15 +92,15 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature) => (
             <Link href={feature.href} key={feature.title} className="group">
-              <Card className="h-full hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
-                <CardHeader>
-                  <div className="flex items-center gap-4">
+              <Card className="h-full hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-2 rounded-xl">
+                <CardHeader className="p-8">
+                  <div className="flex items-center gap-4 mb-4">
                     {feature.icon}
                     <CardTitle className="font-headline text-2xl">
                       {feature.title}
                     </CardTitle>
                   </div>
-                  <CardDescription className="pt-2 text-base">
+                  <CardDescription className="text-base">
                     {feature.description}
                   </CardDescription>
                 </CardHeader>
