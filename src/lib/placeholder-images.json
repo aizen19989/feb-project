@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant green farm field under a blue sky.",
+      "imageUrl": "https://picsum.photos/seed/1/1200/600",
+      "imageHint": "farm field"
+    },
+    {
+      "id": "article-sustainable",
+      "description": "Wind turbines in a field, representing sustainable energy in agriculture.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "sustainable agriculture"
+    },
+    {
+      "id": "article-crop-rotation",
+      "description": "A field with distinct patches of different crops, showing crop rotation.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "crop rotation"
+    },
+    {
+      "id": "article-pest-management",
+      "description": "Ladybug on a leaf, a symbol of natural pest control.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "pest control"
+    },
+    {
+      "id": "article-soil-health",
+      "description": "Close-up of rich, dark soil in a person's hands.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "healthy soil"
+    },
+    {
+      "id": "initiative-youth",
+      "description": "A group of young people working together on a farm.",
+      "imageUrl": "https://picsum.photos/seed/201/600/400",
+      "imageHint": "young farmers"
+    },
+    {
+      "id": "initiative-organic",
+      "description": "A basket full of fresh, colorful organic vegetables.",
+      "imageUrl": "https://picsum.photos/seed/202/600/400",
+      "imageHint": "organic vegetables"
+    },
+    {
+      "id": "initiative-water",
+      "description": "An efficient drip irrigation system watering crops.",
+      "imageUrl": "https://picsum.photos/seed/203/600/400",
+      "imageHint": "drip irrigation"
+    },
+    {
+      "id": "connection-distributor",
+      "description": "A delivery truck with fresh produce logos on it.",
+      "imageUrl": "https://picsum.photos/seed/301/600/400",
+      "imageHint": "delivery truck"
+    },
+    {
+      "id": "connection-supplier",
+      "description": "A shelf in a store stocked with farming supplies like seeds and tools.",
+      "imageUrl": "https://picsum.photos/seed/302/600/400",
+      "imageHint": "farm supplies"
+    },
+    {
+      "id": "connection-retailer",
+      "description": "A bright, modern grocery store aisle with fresh produce.",
+      "imageUrl": "https://picsum.photos/seed/303/600/400",
+      "imageHint": "grocery store"
+    },
+    {
+      "id": "forum-drought",
+      "description": "Dry, cracked earth under a hot sun.",
+      "imageUrl": "https://picsum.photos/seed/401/600/400",
+      "imageHint": "dry earth"
+    },
+    {
+      "id": "forum-vertical-farming",
+      "description": "Indoor vertical farm with stacks of glowing purple-lit plants.",
+      "imageUrl": "https://picsum.photos/seed/402/600/400",
+      "imageHint": "vertical farm"
+    },
+    {
+      "id": "forum-organic-tips",
+      "description": "A farmer inspecting a healthy, organic plant.",
+      "imageUrl": "https://picsum.photos/seed/403/600/400",
+      "imageHint": "organic plant"
+    },
+     {
+      "id": "expert-qa-bg",
+      "description": "A friendly agricultural expert standing in a field.",
+      "imageUrl": "https://picsum.photos/seed/501/1200/800",
+      "imageHint": "agricultural expert"
+    }
+  ]
 }
