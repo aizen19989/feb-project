@@ -11,7 +11,6 @@ import {
   Users,
   Wheat,
   Menu,
-  X,
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Button } from './ui/button';
@@ -41,7 +40,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
-        <div className="container flex h-20 items-center justify-between">
+        <div className="container flex h-20 items-center">
           <Link href="/" className="flex items-center gap-3">
             <Logo className="w-9 h-9" />
             <span className="text-2xl font-headline font-bold text-foreground">
@@ -49,14 +48,16 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
           
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center justify-center flex-1 gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-base font-medium transition-colors hover:text-primary',
-                  pathname === item.href ? 'text-primary' : 'text-muted-foreground'
+                  'text-base font-medium transition-colors hover:text-primary pb-1',
+                  pathname === item.href
+                    ? 'text-primary border-b-2 border-primary'
+                    : 'text-muted-foreground'
                 )}
               >
                 {item.label}
@@ -64,7 +65,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 ml-auto">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Avatar className='h-10 w-10 cursor-pointer'>
