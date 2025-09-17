@@ -23,14 +23,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 
 const navItems = [
-  { href: '/', label: 'Home', icon: <Home className="w-4 h-4" /> },
-  { href: '/articles', label: 'Educational Content', icon: <BookOpen className="w-4 h-4" /> },
-  { href: '/ask-an-expert', label: 'Expert Q&A', icon: <MessagesSquare className="w-4 h-4" /> },
-  { href: '/initiatives', label: 'Farming Initiatives', icon: <Tractor className="w-4 h-4" /> },
-  { href: '/connections', label: 'Sector Connections', icon: <Users className="w-4 h-4" /> },
-  { href: '/forum', label: 'Community Forum', icon: <Wheat className="w-4 h-4" /> },
+  { href: '/', label: 'Home', icon: <Home className="w-5 h-5" /> },
+  { href: '/articles', label: 'Educational Content', icon: <BookOpen className="w-5 h-5" /> },
+  { href: '/ask-an-expert', label: 'Expert Q&A', icon: <MessagesSquare className="w-5 h-5" /> },
+  { href: '/initiatives', label: 'Farming Initiatives', icon: <Tractor className="w-5 h-5" /> },
+  { href: '/connections', label: 'Sector Connections', icon: <Users className="w-5 h-5" /> },
+  { href: '/forum', label: 'Community Forum', icon: <Wheat className="w-5 h-5" /> },
 ];
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
@@ -40,21 +41,21 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
-        <div className="container flex h-16 items-center justify-between">
+        <div className="container flex h-20 items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Logo className="w-8 h-8" />
-            <span className="text-xl font-headline font-semibold text-foreground">
+            <Logo className="w-9 h-9" />
+            <span className="text-2xl font-headline font-bold text-foreground">
               AgriConnect
             </span>
           </Link>
           
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-sm font-medium transition-colors hover:text-primary',
+                  'text-base font-medium transition-colors hover:text-primary',
                   pathname === item.href ? 'text-primary' : 'text-muted-foreground'
                 )}
               >
@@ -66,51 +67,61 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-4">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Avatar className='h-9 w-9 cursor-pointer'>
+                <Avatar className='h-10 w-10 cursor-pointer'>
                   <AvatarImage src='https://picsum.photos/seed/user/100/100' alt='User' />
                   <AvatarFallback>U</AvatarFallback>
                 </Avatar>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem>Profile</DropdownMenuItem>
                 <DropdownMenuItem>Settings</DropdownMenuItem>
                 <DropdownMenuItem>Logout</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="sr-only">Toggle menu</span>
-            </Button>
+
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="md:hidden"
+                >
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                 <div className="border-b pb-4 mb-4">
+                    <Link href="/" className="flex items-center gap-3" onClick={() => setIsMenuOpen(false)}>
+                        <Logo className="w-9 h-9" />
+                        <span className="text-2xl font-headline font-bold text-foreground">
+                        AgriConnect
+                        </span>
+                    </Link>
+                </div>
+                <nav className="flex flex-col gap-4">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className={cn(
+                        'flex items-center gap-3 text-lg font-medium transition-colors hover:text-primary p-2 rounded-md',
+                        pathname === item.href ? 'text-primary bg-muted' : 'text-muted-foreground'
+                      )}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </Link>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-        {isMenuOpen && (
-          <div className="md:hidden border-t">
-            <nav className="flex flex-col gap-4 p-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={cn(
-                    'flex items-center gap-2 text-base font-medium transition-colors hover:text-primary',
-                    pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-                  )}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
       </header>
       <main className="flex-1">
-        <div className='container py-8 md:py-12'>{children}</div>
+        <div className='container py-12 md:py-16'>{children}</div>
       </main>
        <footer className="border-t">
         <div className="container py-8 flex flex-col md:flex-row justify-between items-center gap-4">
