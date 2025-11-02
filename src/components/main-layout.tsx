@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
   { href: '/', label: 'Home', icon: <Home className="w-5 h-5" /> },
@@ -54,13 +55,19 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-base font-medium transition-colors hover:text-primary pb-1',
+                  'text-base font-medium transition-colors hover:text-primary pb-1 relative',
                   pathname === item.href
-                    ? 'text-primary border-b-2 border-primary'
+                    ? 'text-primary'
                     : 'text-muted-foreground'
                 )}
               >
                 {item.label}
+                {pathname === item.href && (
+                  <motion.div
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
+                    layoutId="underline"
+                  />
+                )}
               </Link>
             ))}
           </nav>
@@ -122,7 +129,17 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="flex-1">
-        <div className='container py-12 md:py-16'>{children}</div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className='container py-12 md:py-16'>{children}</div>
+          </motion.div>
+        </AnimatePresence>
       </main>
        <footer className="border-t">
         <div className="container py-8 flex flex-col md:flex-row justify-between items-center gap-4">

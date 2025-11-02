@@ -1,3 +1,5 @@
+"use client";
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -15,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { motion } from 'framer-motion';
 
 const features = [
   {
@@ -49,12 +52,38 @@ const features = [
   },
 ];
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.5,
+    },
+  },
+};
+
+
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-image');
 
   return (
     <div className="flex flex-col items-center">
-      <section className="w-full relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+      <motion.section 
+        className="w-full relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5 }}
+      >
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -66,20 +95,35 @@ export default function Home() {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8 md:p-16">
-          <h1 className="text-4xl md:text-6xl font-headline font-bold text-white shadow-2xl mb-4">
+          <motion.h1 
+            className="text-4xl md:text-6xl font-headline font-bold text-white shadow-2xl mb-4"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+          >
             Welcome to AgriConnect
-          </h1>
-          <p className="text-lg md:text-xl text-gray-200 max-w-3xl">
+          </motion.h1>
+          <motion.p 
+            className="text-lg md:text-xl text-gray-200 max-w-3xl"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+          >
             Sowing the seeds of knowledge and community to cultivate a
             brighter future for farming.
-          </p>
-          <div className="mt-8">
+          </motion.p>
+          <motion.div 
+            className="mt-8"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.5 }}
+          >
             <Button asChild size="lg">
               <Link href="/articles">Explore Content</Link>
             </Button>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       <section className="w-full max-w-7xl my-24">
         <div className="text-center mb-16">
@@ -89,25 +133,35 @@ export default function Home() {
             vital resources, expert knowledge, and a supportive community.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {features.map((feature) => (
-            <Link href={feature.href} key={feature.title} className="group">
-              <Card className="h-full hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-2 rounded-xl">
-                <CardHeader className="p-8">
-                  <div className="flex items-center gap-4 mb-4">
-                    {feature.icon}
-                    <CardTitle className="font-headline text-2xl">
-                      {feature.title}
-                    </CardTitle>
-                  </div>
-                  <CardDescription className="text-base">
-                    {feature.description}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
+            <motion.div key={feature.title} variants={itemVariants}>
+              <Link href={feature.href} className="group">
+                <Card className="h-full hover:shadow-2xl transition-shadow duration-300 rounded-xl overflow-hidden">
+                  <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
+                    <CardHeader className="p-8">
+                      <div className="flex items-center gap-4 mb-4">
+                        {feature.icon}
+                        <CardTitle className="font-headline text-2xl">
+                          {feature.title}
+                        </CardTitle>
+                      </div>
+                      <CardDescription className="text-base">
+                        {feature.description}
+                      </CardDescription>
+                    </CardHeader>
+                  </motion.div>
+                </Card>
+              </Link>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
     </div>
   );
