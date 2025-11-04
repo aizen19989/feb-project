@@ -38,9 +38,12 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // A simple flag to simulate logged-in state
+  const isLoggedIn = true;
+
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur-lg">
         <div className="container flex h-20 items-center">
           <Link href="/" className="flex items-center gap-3">
             <Logo className="w-9 h-9" />
@@ -49,43 +52,44 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
           
-          <nav className="hidden md:flex items-center justify-center flex-1 gap-8">
+          <nav className="hidden md:flex items-center justify-center flex-1 gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-base font-medium transition-colors hover:text-primary pb-1 relative',
+                  'text-base font-medium transition-colors hover:text-primary px-4 py-2 rounded-md',
                   pathname === item.href
                     ? 'text-primary'
                     : 'text-muted-foreground'
                 )}
               >
                 {item.label}
-                {pathname === item.href && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
-                    layoutId="underline"
-                  />
-                )}
               </Link>
             ))}
           </nav>
           
-          <div className="flex items-center gap-4 ml-auto">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Avatar className='h-10 w-10 cursor-pointer'>
-                  <AvatarImage src='https://picsum.photos/seed/user/100/100' alt='User' />
-                  <AvatarFallback>U</AvatarFallback>
-                </Avatar>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuItem>Profile</DropdownMenuItem>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
-                <DropdownMenuItem>Logout</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+          <div className="flex items-center gap-2 ml-auto">
+            {isLoggedIn ? (
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Avatar className='h-10 w-10 cursor-pointer border-2 border-transparent hover:border-primary transition-colors'>
+                        <AvatarImage src='https://picsum.photos/seed/user-avatar/100/100' alt='User' />
+                        <AvatarFallback>U</AvatarFallback>
+                        </Avatar>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56">
+                        <DropdownMenuItem>Profile</DropdownMenuItem>
+                        <DropdownMenuItem>Settings</DropdownMenuItem>
+                        <DropdownMenuItem>Logout</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            ) : (
+                <div className='hidden md:flex gap-2'>
+                    <Button variant="ghost">Login</Button>
+                    <Button>Sign Up</Button>
+                </div>
+            )}
 
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
@@ -123,6 +127,12 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     </Link>
                   ))}
                 </nav>
+                 {!isLoggedIn && (
+                    <div className='flex flex-col gap-2 mt-6 border-t pt-4'>
+                        <Button variant="outline" className='w-full'>Login</Button>
+                        <Button className='w-full'>Sign Up</Button>
+                    </div>
+                 )}
               </SheetContent>
             </Sheet>
           </div>
@@ -132,26 +142,32 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.25 }}
           >
-            <div className='container py-12 md:py-16'>{children}</div>
+            <div className='container max-w-screen-2xl mx-auto py-12 md:py-16'>{children}</div>
           </motion.div>
         </AnimatePresence>
       </main>
-       <footer className="border-t">
+       <footer className="border-t bg-muted">
         <div className="container py-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} AgriConnect. All rights reserved.
           </p>
           <div className="flex gap-4">
             <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              Privacy Policy
+              About Us
+            </Link>
+             <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
+              Contact
             </Link>
             <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
               Terms of Service
+            </Link>
+            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
+              Privacy Policy
             </Link>
           </div>
         </div>

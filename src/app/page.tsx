@@ -13,7 +13,9 @@ import {
   MessagesSquare,
   Tractor,
   Users,
-  Wheat,
+  BarChart,
+  GitBranch,
+  HelpingHand,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -21,36 +23,36 @@ import { motion } from 'framer-motion';
 
 const features = [
   {
-    icon: <BookOpen className="w-8 h-8 text-primary" />,
+    icon: <BookOpen className="w-10 h-10 text-primary" />,
     title: 'Educational Content',
-    description: 'Access articles and guides on modern farming techniques.',
+    description: 'Access articles and guides on modern farming techniques to improve your yield and sustainability.',
     href: '/articles',
   },
   {
-    icon: <MessagesSquare className="w-8 h-8 text-primary" />,
-    title: 'Expert Q&A',
-    description: 'Get personalized advice from agricultural experts.',
+    icon: <HelpingHand className="w-10 h-10 text-primary" />,
+    title: 'Expert Guidance',
+    description: 'Get personalized advice from agricultural experts and seasoned farmers.',
     href: '/ask-an-expert',
   },
   {
-    icon: <Tractor className="w-8 h-8 text-primary" />,
-    title: 'Farming Initiatives',
-    description: 'Discover support programs and resources available to you.',
-    href: '/initiatives',
-  },
-  {
-    icon: <Users className="w-8 h-8 text-primary" />,
-    title: 'Sector Connections',
-    description: 'Connect with suppliers, distributors, and retailers.',
+    icon: <GitBranch className="w-10 h-10 text-primary" />,
+    title: 'Market Connections',
+    description: 'Connect with suppliers, distributors, and retailers to expand your business network.',
     href: '/connections',
   },
   {
-    icon: <Wheat className="w-8 h-8 text-primary" />,
-    title: 'Community Forum',
-    description: 'Discuss farming topics with peers and experts.',
+    icon: <Users className="w-10 h-10 text-primary" />,
+    title: 'Community Support',
+    description: 'Join discussions, share knowledge, and learn from a vibrant community of your peers.',
     href: '/forum',
   },
 ];
+
+const stats = [
+    { value: "10,000+", label: "Farmers" },
+    { value: "500+", label: "Experts" },
+    { value: "1,000+", label: "Articles" },
+]
 
 const containerVariants = {
   hidden: {},
@@ -79,7 +81,7 @@ export default function Home() {
   return (
     <div className="flex flex-col items-center">
       <motion.section 
-        className="w-full relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl"
+        className="w-full relative h-[500px] md:h-[600px] rounded-lg overflow-hidden"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
@@ -94,14 +96,14 @@ export default function Home() {
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8 md:p-16">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col items-center justify-center text-center p-8">
           <motion.h1 
-            className="text-4xl md:text-6xl font-headline font-bold text-white shadow-2xl mb-4"
+            className="text-4xl md:text-6xl font-headline font-bold text-white shadow-lg mb-4"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            Welcome to AgriConnect
+            Empowering Farmers Through Knowledge & Connection
           </motion.h1>
           <motion.p 
             className="text-lg md:text-xl text-gray-200 max-w-3xl"
@@ -109,32 +111,27 @@ export default function Home() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.5 }}
           >
-            Sowing the seeds of knowledge and community to cultivate a
-            brighter future for farming.
+            Access expert advice, educational resources, and connect with agricultural sectors.
           </motion.p>
           <motion.div 
-            className="mt-8"
+            className="mt-8 flex gap-4"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.5 }}
           >
             <Button asChild size="lg">
-              <Link href="/articles">Explore Content</Link>
+              <Link href="/articles">Explore Resources</Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <Link href="/forum">Join Community</Link>
             </Button>
           </motion.div>
         </div>
       </motion.section>
 
       <section className="w-full max-w-7xl my-24">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-headline font-semibold">Our Mission</h2>
-          <p className="mt-6 text-lg text-muted-foreground max-w-3xl mx-auto">
-            To empower farmers and inspire a new generation by providing access to
-            vital resources, expert knowledge, and a supportive community.
-          </p>
-        </div>
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -142,27 +139,45 @@ export default function Home() {
         >
           {features.map((feature) => (
             <motion.div key={feature.title} variants={itemVariants}>
-              <Link href={feature.href} className="group">
-                <Card className="h-full hover:shadow-2xl transition-shadow duration-300 rounded-xl overflow-hidden">
-                  <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
+                <Card className="h-full hover:shadow-xl transition-shadow duration-300 rounded-lg overflow-hidden text-center group">
+                  <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.3 }}>
                     <CardHeader className="p-8">
-                      <div className="flex items-center gap-4 mb-4">
+                      <div className="flex justify-center mb-4">
                         {feature.icon}
-                        <CardTitle className="font-headline text-2xl">
-                          {feature.title}
-                        </CardTitle>
                       </div>
-                      <CardDescription className="text-base">
+                      <CardTitle className="font-headline text-2xl group-hover:text-primary transition-colors">
+                        {feature.title}
+                      </CardTitle>
+                      <CardDescription className="text-base pt-2">
                         {feature.description}
                       </CardDescription>
                     </CardHeader>
                   </motion.div>
                 </Card>
-              </Link>
             </motion.div>
           ))}
         </motion.div>
       </section>
+
+      <section className="w-full my-24 bg-muted py-20">
+        <div className="container mx-auto max-w-7xl">
+            <motion.div 
+                className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.5 }}
+            >
+                {stats.map((stat) => (
+                    <motion.div key={stat.label} variants={itemVariants}>
+                        <h3 className="text-5xl font-headline font-bold text-primary">{stat.value}</h3>
+                        <p className="text-xl text-muted-foreground mt-2">{stat.label}</p>
+                    </motion.div>
+                ))}
+            </motion.div>
+        </div>
+      </section>
+
     </div>
   );
 }

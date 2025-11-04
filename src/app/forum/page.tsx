@@ -5,14 +5,12 @@ import Link from 'next/link';
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import { forumTopics } from '@/lib/placeholder-data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { MessageCircle, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Badge } from '@/components/ui/badge';
 
 const containerVariants = {
   hidden: {},
@@ -35,9 +33,11 @@ const itemVariants = {
 };
 
 export default function ForumPage() {
+  const categories = ['General Farming', 'Crop-Specific Discussions', 'Livestock & Poultry', 'Farm Business & Economics', 'Technology & Innovation', 'Regional Forums'];
+
   return (
     <div className="container mx-auto">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
         <div className="text-left">
             <h1 className="text-4xl md:text-5xl font-headline font-bold">
             Community Forum
@@ -52,51 +52,42 @@ export default function ForumPage() {
         </Button>
       </div>
 
+      <div className='flex flex-wrap gap-2 mb-12'>
+        {categories.map(cat => (
+            <Button key={cat} variant="outline">{cat}</Button>
+        ))}
+      </div>
+
       <motion.div 
         className="space-y-6"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        {forumTopics.map((topic) => {
-          const image = PlaceHolderImages.find((img) => img.id === topic.imageId);
-          return (
+        {forumTopics.map((topic) => (
             <motion.div key={topic.id} variants={itemVariants}>
               <Link href="#" className="block group">
-                <Card className="flex flex-col md:flex-row items-center transition-all duration-300 hover:shadow-2xl hover:border-primary/50 rounded-xl overflow-hidden">
-                   <motion.div whileHover={{ scale: 1.03 }} className="w-full md:w-auto flex flex-col md:flex-row items-center">
-                    {image && (
-                      <div className="relative w-full md:w-40 h-40 md:h-full flex-shrink-0">
-                        <Image
-                          src={image.imageUrl}
-                          alt={image.description}
-                          fill
-                          className="object-cover md:rounded-l-xl md:rounded-r-none rounded-t-xl"
-                          data-ai-hint={image.imageHint}
-                        />
-                      </div>
-                    )}
-                    <CardHeader className="flex-grow p-6">
-                      <CardTitle className="font-headline text-xl group-hover:text-primary transition-colors">
-                        {topic.title}
-                      </CardTitle>
-                      <p className="text-sm text-muted-foreground pt-2">
-                        Started by <span className="font-semibold text-foreground">{topic.author}</span>
-                      </p>
-                    </CardHeader>
-                    <CardContent className="flex items-center gap-6 text-sm text-muted-foreground p-6 pt-0 md:pt-6 ml-auto">
-                        <div className='flex items-center gap-2'>
-                            <MessageCircle className='w-5 h-5' />
-                            <span>{topic.replies} Replies</span>
+                <Card className="hover:shadow-lg transition-shadow duration-300 rounded-lg">
+                    <CardContent className="p-6 flex items-center gap-6">
+                        <div className="flex-grow">
+                            <Badge variant="secondary" className="mb-2">{topic.category}</Badge>
+                            <p className="text-lg font-headline font-bold text-foreground group-hover:text-primary transition-colors">{topic.title}</p>
+                            <p className="text-sm text-muted-foreground mt-1">
+                                Started by <span className="font-semibold text-foreground">{topic.author}</span>
+                            </p>
                         </div>
-                        <span>Last reply {topic.lastReply}</span>
+                        <div className="flex items-center gap-6 text-muted-foreground text-sm flex-shrink-0">
+                            <div className='flex items-center gap-2'>
+                                <MessageCircle className='w-4 h-4' />
+                                <span>{topic.replies} Replies</span>
+                            </div>
+                            <span>Last reply {topic.lastReply}</span>
+                        </div>
                     </CardContent>
-                  </motion.div>
                 </Card>
               </Link>
             </motion.div>
-          );
-        })}
+          ))}
       </motion.div>
     </div>
   );

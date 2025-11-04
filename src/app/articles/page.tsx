@@ -14,6 +14,7 @@ import { articles } from '@/lib/placeholder-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Badge } from '@/components/ui/badge';
 
 const containerVariants = {
   hidden: {},
@@ -57,8 +58,8 @@ export default function ArticlesPage() {
           const image = PlaceHolderImages.find((img) => img.id === article.imageId);
           return (
             <motion.div key={article.id} variants={itemVariants}>
-              <Card className="flex flex-col overflow-hidden group hover:shadow-2xl transition-shadow duration-300 rounded-xl h-full">
-                <motion.div whileHover={{ scale: 1.03 }} className="h-full flex flex-col">
+              <Card className="flex flex-col overflow-hidden group hover:shadow-lg transition-shadow duration-300 rounded-lg h-full">
+                <Link href={`/articles/${article.id}`} className="flex flex-col h-full">
                   {image && (
                     <div className="relative h-56 w-full">
                       <Image
@@ -71,20 +72,21 @@ export default function ArticlesPage() {
                     </div>
                   )}
                   <CardHeader className="p-6">
-                    <CardTitle className="font-headline text-2xl">{article.title}</CardTitle>
+                    <Badge variant="secondary" className="w-fit mb-2 text-sm">{article.category}</Badge>
+                    <CardTitle className="font-headline text-2xl group-hover:text-primary">{article.title}</CardTitle>
                     <CardDescription className="text-sm pt-2">
                       By {article.author} on {new Date(article.date).toLocaleDateString()}
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex-grow p-6 pt-0">
-                    <p className="text-muted-foreground">{article.description}</p>
+                    <p className="text-muted-foreground">{article.excerpt}</p>
                   </CardContent>
                   <CardFooter className="p-6 pt-0 mt-auto">
-                    <Link href="#" className="flex items-center font-semibold text-primary group-hover:underline">
+                    <div className="flex items-center font-semibold text-primary">
                       Read More <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-                    </Link>
+                    </div>
                   </CardFooter>
-                </motion.div>
+                </Link>
               </Card>
             </motion.div>
           );
