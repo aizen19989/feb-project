@@ -9,8 +9,9 @@ import {
   MessagesSquare,
   Tractor,
   Users,
-  Wheat,
   Menu,
+  Mail,
+  Grape,
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Button } from './ui/button';
@@ -31,8 +32,25 @@ const navItems = [
   { href: '/ask-an-expert', label: 'Expert Q&A', icon: <MessagesSquare className="w-5 h-5" /> },
   { href: '/initiatives', label: 'Farming Initiatives', icon: <Tractor className="w-5 h-5" /> },
   { href: '/connections', label: 'Sector Connections', icon: <Users className="w-5 h-5" /> },
-  { href: '/forum', label: 'Community Forum', icon: <Wheat className="w-5 h-5" /> },
+  { href: '/forum', label: 'Community Forum', icon: <Grape className="w-5 h-5" /> },
+  { href: '/contact', label: 'Contact Us', icon: <Mail className="w-5 h-5" /> },
 ];
+
+const footerLinks = {
+    quickLinks: [
+        { href: '/', label: 'Home'},
+        { href: '/articles', label: 'Educational Content'},
+        { href: '/ask-an-expert', label: 'Expert Q&A'},
+        { href: '/initiatives', label: 'Farming Initiatives'},
+        { href: '/connections', label: 'Sector Connections'},
+        { href: '/forum', label: 'Community Forum'},
+    ],
+    legal: [
+        { href: '#', label: 'Privacy Policy' },
+        { href: '#', label: 'Terms of Service' },
+        { href: '#', label: 'About Us' },
+    ]
+}
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -52,13 +70,13 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
           
-          <nav className="hidden md:flex items-center justify-center flex-1 gap-1">
+          <nav className="hidden lg:flex items-center justify-center flex-1 gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-base font-medium transition-colors hover:text-primary px-4 py-2 rounded-md',
+                  'text-sm font-medium transition-colors hover:text-primary px-3 py-2 rounded-md',
                   pathname === item.href
                     ? 'text-primary'
                     : 'text-muted-foreground'
@@ -96,7 +114,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="md:hidden"
+                  className="lg:hidden"
                 >
                   <Menu className="h-6 w-6" />
                   <span className="sr-only">Toggle menu</span>
@@ -151,25 +169,61 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
           </motion.div>
         </AnimatePresence>
       </main>
-       <footer className="border-t bg-muted">
-        <div className="container py-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
+      <footer className="border-t bg-muted/50">
+        <div className="container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className='col-span-1'>
+                <Link href="/" className="flex items-center gap-3 mb-4">
+                    <Logo className="w-9 h-9" />
+                    <span className="text-xl font-headline font-bold text-foreground">
+                    AgriConnect
+                    </span>
+                </Link>
+                <p className="text-sm text-muted-foreground">
+                   Empowering farmers through knowledge and connections.
+                </p>
+            </div>
+            <div className="col-span-1">
+                <h4 className="font-headline font-semibold mb-4">Quick Links</h4>
+                <ul className="space-y-2">
+                    {footerLinks.quickLinks.map(link => (
+                        <li key={link.href}>
+                            <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div className="col-span-1">
+                <h4 className="font-headline font-semibold mb-4">Contact</h4>
+                <ul className="space-y-2">
+                    <li>
+                        <a href="mailto:mannataraknath450@gmail.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                            mannataraknath450@gmail.com
+                        </a>
+                    </li>
+                    <li className="text-sm text-muted-foreground">
+                        Response time: Within 24 hours
+                    </li>
+                </ul>
+            </div>
+            <div className="col-span-1">
+                 <h4 className="font-headline font-semibold mb-4">Legal</h4>
+                <ul className="space-y-2">
+                    {footerLinks.legal.map(link => (
+                        <li key={link.href}>
+                            <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+        <div className="container border-t py-6">
+          <p className="text-sm text-muted-foreground text-center">
             © {new Date().getFullYear()} AgriConnect. All rights reserved.
           </p>
-          <div className="flex gap-4">
-            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              About Us
-            </Link>
-             <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              Contact
-            </Link>
-            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              Terms of Service
-            </Link>
-            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              Privacy Policy
-            </Link>
-          </div>
         </div>
       </footer>
     </div>

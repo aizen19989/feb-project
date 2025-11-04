@@ -9,13 +9,13 @@
     {
       "id": "article-sustainable",
       "description": "Wind turbines in a field, representing sustainable energy in agriculture.",
-      "imageUrl": "https://images.unsplash.com/photo-1685023620523-9c726f2c499b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdXN0YWluYWJsZSUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc2MjI3OTYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc3MjU4MjIzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sustainable agriculture"
     },
     {
       "id": "article-crop-rotation",
       "description": "A field with distinct patches of different crops, showing crop rotation.",
-      "imageUrl": "https://images.unsplash.com/photo-1741665604513-392643cd42fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjcm9wJTIwcm90YXRpb258ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1573149176148-5085a6396894?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjcm9wJTIwcm90YXRpb258ZW58MHx8fHwxNzcyNTgyMjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "crop rotation"
     },
     {
@@ -27,7 +27,7 @@
     {
       "id": "article-soil-health",
       "description": "Close-up of rich, dark soil in a person's hands.",
-      "imageUrl": "https://images.unsplash.com/photo-1650223154381-cef156da1851?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZWFsdGh5JTIwc29pbHxlbnwwfHx8fDE3NjIyMzUwNjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1557233224-a20a59f032b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZWFsdGh5JTIwc29pbHxlbnwwfHx8fDE3NzI1ODIyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "healthy soil"
     },
     {
@@ -45,7 +45,7 @@
     {
       "id": "initiative-organic",
       "description": "A basket full of fresh, colorful organic vegetables.",
-      "imageUrl": "https://images.unsplash.com/photo-1722810767143-40a6a7a74b13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvcmdhbmljJTIwdmVnZXRhYmxlc3xlbnwwfHx8fDE3NjIyNzk2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvcmdhbmljJTIwdmVnZXRhYmxlc3xlbnwwfHx8fDE3NzI1ODIyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "organic vegetables"
     },
     {
@@ -105,25 +105,31 @@
     {
       "id": "forum-success",
       "description": "A farmer holding a bountiful harvest of vegetables.",
-      "imageUrl": "https://images.unsplash.com/photo-1601252722970-08b7232325b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxib3VudGlmdWwlMjBoYXJ2ZXN0fGVufDB8fHx8MTc2MjI3OTYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1601252722970-08b7232325b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxib3VudGlmdWwlMjBoYXJ2ZXN0fGVufDB8fHx8MTc2MjI3OTYwMHww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "bountiful harvest"
     },
     {
       "id": "forum-partner",
       "description": "Two farmers shaking hands in a field.",
-      "imageUrl": "https://images.unsplash.com/photo-1649960861738-144a5d20669e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXJtJTIwcGFydG5lcnNoaXB8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1649960861738-144a5d20669e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXJtJTIwcGFydG5lcnNoaXB8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "farm partnership"
     },
     {
       "id": "forum-labor",
       "description": "A group of farm workers harvesting crops.",
-      "imageUrl": "https://images.unsplash.com/photo-1626906722163-bd4c03cb3b9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtJTIwd29ya2Vyc3xlbnwwfHx8fDE3NjIyNzY0NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1626906722163-bd4c03cb3b9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtJTIwd29ya2Vyc3xlbnwwfHx8fDE3NjIyNzY0NjV8MA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "farm workers"
+    },
+    {
+      "id": "forum-new",
+      "description": "A person writing in a notebook.",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1572455039929-2760c4f1ab1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d3JpdGluZyUyMG5vdGVib29rfGVufDB8fHx8MTc2MjIyMTA0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writing notebook"
     },
     {
       "id": "expert-qa-bg",
       "description": "A friendly agricultural expert standing in a field.",
-      "imageUrl": "https://images.unsplash.com/photo-1758524054106-06b11aec385c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZ3JpY3VsdHVyYWwlMjBleHBlcnR8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758524054106-06b11aec385c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZ3JpY3VsdHVyYWwlMjBleHBlcnR8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "agricultural expert"
     }
   ]

@@ -10,12 +10,9 @@ import {
 } from '@/components/ui/card';
 import {
   BookOpen,
-  MessagesSquare,
-  Tractor,
-  Users,
-  BarChart,
   GitBranch,
   HelpingHand,
+  Users,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -96,7 +93,7 @@ export default function Home() {
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col items-center justify-center text-center p-8">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col items-center justify-center text-center p-8">
           <motion.h1 
             className="text-4xl md:text-6xl font-headline font-bold text-white shadow-lg mb-4"
             initial={{ y: 20, opacity: 0 }}
@@ -139,21 +136,23 @@ export default function Home() {
         >
           {features.map((feature) => (
             <motion.div key={feature.title} variants={itemVariants}>
-                <Card className="h-full hover:shadow-xl transition-shadow duration-300 rounded-lg overflow-hidden text-center group">
-                  <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.3 }}>
-                    <CardHeader className="p-8">
-                      <div className="flex justify-center mb-4">
-                        {feature.icon}
-                      </div>
-                      <CardTitle className="font-headline text-2xl group-hover:text-primary transition-colors">
-                        {feature.title}
-                      </CardTitle>
-                      <CardDescription className="text-base pt-2">
-                        {feature.description}
-                      </CardDescription>
-                    </CardHeader>
-                  </motion.div>
-                </Card>
+                <Link href={feature.href} className="h-full block">
+                    <Card className="h-full hover:shadow-xl transition-shadow duration-300 rounded-lg overflow-hidden text-center group cursor-pointer">
+                    <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.3 }}>
+                        <CardHeader className="p-8">
+                        <div className="flex justify-center mb-4">
+                            {feature.icon}
+                        </div>
+                        <CardTitle className="font-headline text-2xl group-hover:text-primary transition-colors">
+                            {feature.title}
+                        </CardTitle>
+                        <CardDescription className="text-base pt-2">
+                            {feature.description}
+                        </CardDescription>
+                        </CardHeader>
+                    </motion.div>
+                    </Card>
+                </Link>
             </motion.div>
           ))}
         </motion.div>

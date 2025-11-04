@@ -51,18 +51,16 @@ export default function ArticleDetailPage({ params }: { params: { id: string } }
         )}
 
         <div className="prose lg:prose-xl max-w-none text-foreground font-body leading-relaxed">
-            <p className="mb-6 text-lg">{article.excerpt}</p>
-            <p>{article.fullContent}</p>
-            <h3 className="font-headline font-bold mt-8 mb-4">The Core Principles</h3>
-            <p>At its heart, sustainable agriculture seeks to achieve three core objectives: environmental health, economic profitability, and social equity. This means practices that protect and enhance the natural resource base, provide a stable livelihood for farmers, and contribute to the well-being of the community. It's a holistic approach that recognizes the interconnectedness of land, food, and people.</p>
-            <h3 className="font-headline font-bold mt-8 mb-4">Key Practices</h3>
-            <ul className="space-y-4">
-                <li><strong>Cover Cropping:</strong> Planting crops like clover or vetch during off-seasons to protect and enrich the soil, prevent erosion, and suppress weeds.</li>
-                <li><strong>No-Till Farming:</strong> Minimizing soil disturbance by planting directly into the residue of the previous crop, which improves soil structure and water retention.</li>
-                <li><strong>Integrated Pest Management (IPM):</strong> A strategy that uses a combination of biological, cultural, and chemical methods to control pests in an environmentally and economically sound way.</li>
-                <li><strong>Agroforestry:</strong> Integrating trees and shrubs into crop and animal farming systems to create more diverse, productive, profitable, healthy, and sustainable land-use systems.</li>
-            </ul>
-            <p className="mt-6">By adopting these and other sustainable practices, farmers can reduce their reliance on non-renewable resources, decrease their environmental footprint, and build more resilient and profitable businesses for the future. The transition is not just a trend; it's a necessary evolution for global food security.</p>
+            {article.fullContent.split('\n\n').map((paragraph, index) => {
+                 if (paragraph.startsWith('### ')) {
+                    return <h3 key={index} className="font-headline font-bold mt-8 mb-4">{paragraph.replace('### ', '')}</h3>
+                 }
+                 if (paragraph.startsWith('*   ')) {
+                    const listItems = paragraph.split('\n').map(item => item.replace('*   ', ''));
+                    return <ul key={index} className="space-y-4">{listItems.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                 }
+                 return <p key={index}>{paragraph}</p>
+            })}
         </div>
       </article>
 

@@ -3,18 +3,18 @@ import './globals.css';
 import { MainLayout } from '@/components/main-layout';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
-import { Belleza, Alegreya } from 'next/font/google';
+import { Poppins, Inter } from 'next/font/google';
 
-const belleza = Belleza({
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-belleza',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-poppins',
 });
 
-const alegreya = Alegreya({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
-  variable: '--font-alegreya',
+  variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn("min-h-screen bg-background font-body antialiased", belleza.variable, alegreya.variable)}>
+      <body className={cn("min-h-screen bg-background font-body antialiased", poppins.variable, inter.variable)}>
         <MainLayout>{children}</MainLayout>
         <Toaster />
       </body>
