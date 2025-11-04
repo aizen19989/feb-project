@@ -57,8 +57,8 @@ export default function ArticlesPage() {
         {articles.map((article) => {
           const image = PlaceHolderImages.find((img) => img.id === article.imageId);
           return (
-            <motion.div key={article.id} variants={itemVariants}>
-              <Card className="flex flex-col overflow-hidden group hover:shadow-lg transition-shadow duration-300 rounded-lg h-full">
+            <motion.div key={article.id} variants={itemVariants} className="flex">
+              <Card className="flex flex-col overflow-hidden group hover:shadow-lg transition-shadow duration-300 rounded-lg w-full">
                 <Link href={`/articles/${article.id}`} className="flex flex-col h-full">
                   {image && (
                     <div className="relative h-56 w-full">
@@ -71,21 +71,23 @@ export default function ArticlesPage() {
                       />
                     </div>
                   )}
-                  <CardHeader className="p-6">
-                    <Badge variant="secondary" className="w-fit mb-2 text-sm">{article.category}</Badge>
-                    <CardTitle className="font-headline text-2xl group-hover:text-primary">{article.title}</CardTitle>
-                    <CardDescription className="text-sm pt-2">
-                      By {article.author} on {new Date(article.date).toLocaleDateString()}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-grow p-6 pt-0">
-                    <p className="text-muted-foreground">{article.excerpt}</p>
-                  </CardContent>
-                  <CardFooter className="p-6 pt-0 mt-auto">
-                    <div className="flex items-center font-semibold text-primary">
-                      Read More <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-                    </div>
-                  </CardFooter>
+                  <div className="flex flex-col flex-grow">
+                    <CardHeader className="p-6">
+                      <Badge variant="secondary" className="w-fit mb-2 text-sm">{article.category}</Badge>
+                      <CardTitle className="font-headline text-2xl group-hover:text-primary">{article.title}</CardTitle>
+                      <CardDescription className="text-sm pt-2">
+                        By {article.author} on {new Date(article.date).toLocaleDateString()}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex-grow p-6 pt-0">
+                      <p className="text-muted-foreground line-clamp-3">{article.excerpt}</p>
+                    </CardContent>
+                    <CardFooter className="p-6 pt-0 mt-auto">
+                      <div className="flex items-center font-semibold text-primary text-sm">
+                        Read More <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+                      </div>
+                    </CardFooter>
+                  </div>
                 </Link>
               </Card>
             </motion.div>

@@ -1,16 +1,26 @@
 "use client";
 
-import Image from 'next/image';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   Card,
   CardContent,
 } from '@/components/ui/card';
-import { forumTopics } from '@/lib/placeholder-data';
+import { forumTopics as allTopics } from '@/lib/placeholder-data';
 import { Button } from '@/components/ui/button';
 import { MessageCircle, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 const containerVariants = {
   hidden: {},
@@ -32,8 +42,48 @@ const itemVariants = {
   },
 };
 
+const categories = ['All', 'General Farming', 'Crop-Specific Discussions', 'Livestock & Poultry', 'Farm Business & Economics', 'Technology & Innovation', 'Regional Forums'];
+
+const newTopicSchema = z.object({
+  title: z.string().min(10, 'Title must be at least 10 characters long.'),
+  category: z.string({ required_error: 'Please select a category.' }),
+  description: z.string().min(20, 'Description must be at least 20 characters long.'),
+});
+
 export default function ForumPage() {
-  const categories = ['General Farming', 'Crop-Specific Discussions', 'Livestock & Poultry', 'Farm Business & Economics', 'Technology & Innovation', 'Regional Forums'];
+  const [isNewTopicOpen, setIsNewTopicOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [forumTopics, setForumTopics] = useState(allTopics);
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof newTopicSchema>>({
+    resolver: zodResolver(newTopicSchema),
+    defaultValues: { title: '', description: '' },
+  });
+
+  const handleNewTopicSubmit = (values: z.infer<typeof newTopicSchema>) => {
+    const newTopic = {
+      id: (forumTopics.length + 1).toString(),
+      title: values.title,
+      author: 'CurrentUser', // This would be dynamic in a real app
+      replies: 0,
+      lastReply: 'Just now',
+      category: values.category,
+      imageId: 'forum-new' 
+    };
+    setForumTopics([newTopic, ...forumTopics]);
+    setIsNewTopicOpen(false);
+    form.reset();
+    toast({
+      title: 'Success!',
+      description: 'Your new topic has been created.',
+      className: 'bg-green-500 text-white',
+    });
+  };
+
+  const filteredTopics = activeCategory === 'All' 
+    ? forumTopics 
+    : forumTopics.filter(topic => topic.category === activeCategory);
 
   return (
     <div className="container mx-auto">
@@ -46,7 +96,7 @@ export default function ForumPage() {
             Join the conversation, share your knowledge, and learn from your peers.
             </p>
         </div>
-        <Button size="lg">
+        <Button size="lg" onClick={() => setIsNewTopicOpen(true)}>
             <Plus className="w-5 h-5 mr-2" />
             Start a New Topic
         </Button>
@@ -54,7 +104,13 @@ export default function ForumPage() {
 
       <div className='flex flex-wrap gap-2 mb-12'>
         {categories.map(cat => (
-            <Button key={cat} variant="outline">{cat}</Button>
+            <Button 
+                key={cat} 
+                variant={activeCategory === cat ? 'default' : 'outline'}
+                onClick={() => setActiveCategory(cat)}
+            >
+                {cat}
+            </Button>
         ))}
       </div>
 
@@ -64,9 +120,9 @@ export default function ForumPage() {
         initial="hidden"
         animate="visible"
       >
-        {forumTopics.map((topic) => (
+        {filteredTopics.map((topic) => (
             <motion.div key={topic.id} variants={itemVariants}>
-              <Link href="#" className="block group">
+              <Link href={`/forum/${topic.id}`} className="block group">
                 <Card className="hover:shadow-lg transition-shadow duration-300 rounded-lg">
                     <CardContent className="p-6 flex items-center gap-6">
                         <div className="flex-grow">
@@ -89,6 +145,81 @@ export default function ForumPage() {
             </motion.div>
           ))}
       </motion.div>
+
+      <Dialog open={isNewTopicOpen} onOpenChange={setIsNewTopicOpen}>
+        <DialogContent className="sm:max-w-[625px]">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(handleNewTopicSubmit)}>
+              <DialogHeader>
+                <DialogTitle className="font-headline text-2xl">Start a New Topic</DialogTitle>
+                <DialogDescription>
+                  Share your question or idea with the community. Fill out the details below.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-6">
+                <FormField
+                  control={form.control}
+                  name="title"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Topic Title</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Best practices for organic tomato farming" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="category"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Category</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a category for your topic" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {categories.filter(c => c !== 'All').map(cat => (
+                            <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="description"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Description</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Provide more details about your topic..."
+                          className="min-h-[150px]"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button type="button" variant="ghost">Cancel</Button>
+                </DialogClose>
+                <Button type="submit">Create Topic</Button>
+              </DialogFooter>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
