@@ -211,7 +211,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                  <h4 className="font-headline font-semibold mb-4">Legal</h4>
                 <ul className="space-y-2">
                     {footerLinks.legal.map(link => (
-                        <li key={link.href}>
+                        <li key={`${link.href}-${link.label}`}>
                             <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                                 {link.label}
                             </Link>
