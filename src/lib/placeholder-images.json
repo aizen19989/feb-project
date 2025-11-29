@@ -1,0 +1,136 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant green farm field under a blue sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmYXJtJTIwZmllbGR8ZW58MHx8fHwxNzYyMjE5ODMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm field"
+    },
+    {
+      "id": "article-sustainable",
+      "description": "Wind turbines in a field, representing sustainable energy in agriculture.",
+      "imageUrl": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc3MjU4MjIzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sustainable agriculture"
+    },
+    {
+      "id": "article-crop-rotation",
+      "description": "A field with distinct patches of different crops, showing crop rotation.",
+      "imageUrl": "https://images.unsplash.com/photo-1573149176148-5085a6396894?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjcm9wJTIwcm90YXRpb258ZW58MHx8fHwxNzcyNTgyMjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crop rotation"
+    },
+    {
+      "id": "article-pest-management",
+      "description": "Ladybug on a leaf, a symbol of natural pest control.",
+      "imageUrl": "https://images.unsplash.com/photo-1581578405048-b6f813432ca4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVzdCUyMGNvbnRyb2x8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pest control"
+    },
+    {
+      "id": "article-soil-health",
+      "description": "Close-up of rich, dark soil in a person's hands.",
+      "imageUrl": "https://images.unsplash.com/photo-1557233224-a20a59f032b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZWFsdGh5JTIwc29pbHxlbnwwfHx8fDE3NzI1ODIyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy soil"
+    },
+    {
+      "id": "article-climate-smart",
+      "description": "A farmer looking at a weather station in a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1558906307-1a1c52b5ac8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjbGltYXRlJTIwYWdyaWN1bHR1cmV8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "climate agriculture"
+    },
+    {
+      "id": "initiative-youth",
+      "description": "A group of young people working together on a farm.",
+      "imageUrl": "https://images.unsplash.com/photo-1715392712332-ce3a165d8b69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx5b3VuZyUyMGZhcm1lcnN8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "young farmers"
+    },
+    {
+      "id": "initiative-organic",
+      "description": "A basket full of fresh, colorful organic vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvcmdhbmljJTIwdmVnZXRhYmxlc3xlbnwwfHx8fDE3NzI1ODIyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "organic vegetables"
+    },
+    {
+      "id": "initiative-water",
+      "description": "An efficient drip irrigation system watering crops.",
+      "imageUrl": "https://images.unsplash.com/photo-1663079402880-97a2e68aafc7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkcmlwJTIwaXJyaWdhdGlvbnxlbnwwfHx8fDE3NjIyNzk2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "drip irrigation"
+    },
+    {
+      "id": "connection-distributor",
+      "description": "A delivery truck with fresh produce logos on it.",
+      "imageUrl": "https://images.unsplash.com/photo-1614976523626-d598aafd4fda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkZWxpdmVyeSUyMHRydWNrfGVufDB8fHx8MTc2MjI3OTYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "delivery truck"
+    },
+    {
+      "id": "connection-supplier",
+      "description": "A shelf in a store stocked with farming supplies like seeds and tools.",
+      "imageUrl": "https://images.unsplash.com/photo-1630693892836-56e981e2e8fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYXJtJTIwc3VwcGxpZXN8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm supplies"
+    },
+    {
+      "id": "connection-retailer",
+      "description": "A bright, modern grocery store aisle with fresh produce.",
+      "imageUrl": "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncm9jZXJ5JTIwc3RvcmV8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grocery store"
+    },
+    {
+      "id": "connection-finance",
+      "description": "A person signing a document with a farm in the background.",
+      "imageUrl": "https://images.unsplash.com/photo-1542389588-17d58d4a6aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhZ3JpY3VsdHVyYWwlMjBmaW5hbmNlfGVufDB8fHx8MTc2MjI3OTYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "agricultural finance"
+    },
+    {
+      "id": "connection-tech",
+      "description": "A drone flying over a farm field.",
+      "imageUrl": "https://images.unsplash.com/photo-1720071702672-d18c69cb475c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZ3JpdGVjaCUyMGRyb25lfGVufDB8fHx8MTc2MjE5NDY5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "agritech drone"
+    },
+    {
+      "id": "connection-logistics",
+      "description": "A large warehouse with stacks of crates.",
+      "imageUrl": "https://images.unsplash.com/photo-1762083328496-9401a8e675e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYXJtJTIwbG9naXN0aWNzfGVufDB8fHx8MTc2MjI3OTYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm logistics"
+    },
+    {
+      "id": "forum-drought",
+      "description": "Dry, cracked earth under a hot sun.",
+      "imageUrl": "https://images.unsplash.com/photo-1451418280345-67a6b4d10bba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkcnklMjBlYXJ0aHxlbnwwfHx8fDE3NjIyNzk2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dry earth"
+    },
+    {
+      "id": "forum-vertical-farming",
+      "description": "Indoor vertical farm with stacks of glowing purple-lit plants.",
+      "imageUrl": "https://images.unsplash.com/photo-1651577685283-22a8068d012f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx2ZXJ0aWNhbCUyMGZhcm18ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vertical farm"
+    },
+    {
+      "id": "forum-success",
+      "description": "A farmer holding a bountiful harvest of vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1601252722970-08b7232325b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxib3VudGlmdWwlMjBoYXJ2ZXN0fGVufDB8fHx8MTc2MjI3OTYwMHww&ixlibrb-4.1.0&q=80&w=1080",
+      "imageHint": "bountiful harvest"
+    },
+    {
+      "id": "forum-partner",
+      "description": "Two farmers shaking hands in a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1649960861738-144a5d20669e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXJtJTIwcGFydG5lcnNoaXB8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm partnership"
+    },
+    {
+      "id": "forum-labor",
+      "description": "A group of farm workers harvesting crops.",
+      "imageUrl": "https://images.unsplash.com/photo-1626906722163-bd4c03cb3b9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXJtJTIwd29ya2Vyc3xlbnwwfHx8fDE3NjIyNzY0NjV8MA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm workers"
+    },
+    {
+      "id": "forum-new",
+      "description": "A person writing in a notebook.",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1572455039929-2760c4f1ab1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d3JpdGluZyUyMG5vdGVib29rfGVufDB8fHx8MTc2MjIyMTA0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writing notebook"
+    },
+    {
+      "id": "expert-qa-bg",
+      "description": "A friendly agricultural expert standing in a field.",
+      "imageUrl": "https://images.unsplash.com/photo-1758524054106-06b11aec385c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZ3JpY3VsdHVyYWwlMjBleHBlcnR8ZW58MHx8fHwxNzYyMjc5NjAwfDA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "agricultural expert"
+    }
+  ]
+}
